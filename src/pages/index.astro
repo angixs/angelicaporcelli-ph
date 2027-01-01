@@ -11,7 +11,10 @@ const collections = (await getCollection('collections'))
 		collection,
 		gallery: getGallery(collection),
 	}))
-	.sort((a, b) => b.collection.data.year.localeCompare(a.collection.data.year));
+	.sort((a, b) => {
+		const order = ['Events', 'Portrait', 'Work', 'Street', 'Nature'];
+		return order.indexOf(a.collection.data.title) - order.indexOf(b.collection.data.title);
+	});
 ---
 
 <Layout title="Angelica Porcelli | Photography Portfolio">
@@ -33,7 +36,7 @@ const collections = (await getCollection('collections'))
 	<main>
 		<section class="site-shell hero" id="resume">
 			<div class="hero__copy">
-				<p class="eyebrow">Photographer / nature, animals, portrait, street, events</p>
+				<p class="eyebrow">Photographer / events, portrait, work, street, nature</p>
 				<h1>Angelica Porcelli</h1>
 				<p class="hero__lede">
 					I am a photographer passionate about visual storytelling. I take photos to express my point of view and interpret reality through my own eyes, striving to capture the world as I see it. 
@@ -93,7 +96,7 @@ const collections = (await getCollection('collections'))
 						<p class="eyebrow">Portfolio section</p>
 						<h2>Portfolio</h2>
 					</div>
-					<p>Selected photography collections across nature, animals, portrait, street, and events work.</p>
+					<p>Selected photography collections across events, portrait, work, street, and nature.</p>
 				</div>
 
 				<div class="collection-grid">
